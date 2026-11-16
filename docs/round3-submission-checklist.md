@@ -11,7 +11,7 @@ Form: https://forms.gle/FxhT5Z1NupvGTGSw6
 - Product: https://inheria.onrender.com
 - Guide and interactive demo: https://inheria.onrender.com/demo
 - Repository: https://github.com/Gauravwakle96/INHERIA
-- Product document: [13-page PDF](INHERIA_Round3_Final_Product_Report.pdf), with clickable contents, vector diagrams, setup/operations, recorded quality, detailed roadmap/future scope and [rebuild/artefact checks](report/README.md). Public GitHub PDF after push; if the form requires Drive, upload this file and verify “Anyone with the link” as Viewer. Participant contributions and other form-specific answers remain separate submission items.
+- Product document: one authoritative locally generated 19-page PDF, with clickable contents, original diagrams, screenshots, exact-three delivery, testing, setup/operations and roadmap/future scope. The same PDF is committed at `docs/INHERIA_Round3_Final_Product_Report.pdf`; its hash and checks are recorded under `docs/report/`. Replace the Drive file with this exact artifact and verify “Anyone with the link” as Viewer.
 
 The sign-in page offers **Open judge workspace**, creating a separate expiring
 ShopEase case study and signing the visitor in as Rudransh. The topbar switches
@@ -62,11 +62,10 @@ actual commit dates and distinguish the existing baseline from Round 3 changes;
 do not backdate work or rewrite history. Keep the organiser's clarification with
 the team's submission records.
 
-Team name from saved documents: JAEGERS. Confirm the exact prior form/payment
-spelling, event name, leader's legal name/email and all participant names.
-The saved proposal lists Gaurav, Pranad, Savinay and Rudransh as workstream owners;
-full names and actual individual contributions need confirmation. ShopEase roles
-are example personas, not verified participant contributions.
+Team name: JAEGERS. The authoritative final form lists three certificate
+recipients: Gaurav Wakle, Pranad Bhale and Savinay Pathak. Certificate-ready
+role/build lines are in `certificate-lines.md`. Rudransh remains a ShopEase demo
+coordinator persona and is not part of the submitted roster.
 
 ## Final package
 

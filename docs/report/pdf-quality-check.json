@@ -1,106 +1,146 @@
 {
-  "pages": 13,
-  "bytes": 119849,
-  "sha256": "2283de02c384762acadca4103c1e42984a7b4bfe63b05381d250e12c30a04a58",
+  "pages": 19,
+  "bytes": 622020,
+  "sha256": "b49dccd68c32b249d6c532adab01b42baa1b4159003d03d10a0c63ff1c7a403a",
   "page_checks": [
     {
       "page": 1,
-      "characters": 1737,
-      "links": 10,
-      "bad_glyphs": 0,
-      "outside_safe_page": []
-    },
-    {
-      "page": 2,
-      "characters": 2092,
+      "characters": 1212,
       "links": 2,
       "bad_glyphs": 0,
       "outside_safe_page": []
     },
     {
+      "page": 2,
+      "characters": 1575,
+      "links": 4,
+      "bad_glyphs": 0,
+      "outside_safe_page": []
+    },
+    {
       "page": 3,
-      "characters": 1907,
-      "links": 3,
+      "characters": 2099,
+      "links": 2,
       "bad_glyphs": 0,
       "outside_safe_page": []
     },
     {
       "page": 4,
-      "characters": 2352,
-      "links": 3,
+      "characters": 1775,
+      "links": 2,
       "bad_glyphs": 0,
       "outside_safe_page": []
     },
     {
       "page": 5,
-      "characters": 2242,
+      "characters": 2146,
       "links": 3,
       "bad_glyphs": 0,
       "outside_safe_page": []
     },
     {
       "page": 6,
-      "characters": 2120,
-      "links": 2,
+      "characters": 2086,
+      "links": 3,
       "bad_glyphs": 0,
       "outside_safe_page": []
     },
     {
       "page": 7,
-      "characters": 1870,
+      "characters": 2148,
       "links": 3,
       "bad_glyphs": 0,
       "outside_safe_page": []
     },
     {
       "page": 8,
-      "characters": 2265,
-      "links": 3,
+      "characters": 1694,
+      "links": 2,
       "bad_glyphs": 0,
       "outside_safe_page": []
     },
     {
       "page": 9,
+      "characters": 1951,
+      "links": 4,
+      "bad_glyphs": 0,
+      "outside_safe_page": []
+    },
+    {
+      "page": 10,
+      "characters": 1615,
+      "links": 3,
+      "bad_glyphs": 0,
+      "outside_safe_page": []
+    },
+    {
+      "page": 11,
+      "characters": 2065,
+      "links": 5,
+      "bad_glyphs": 0,
+      "outside_safe_page": []
+    },
+    {
+      "page": 12,
+      "characters": 1954,
+      "links": 3,
+      "bad_glyphs": 0,
+      "outside_safe_page": []
+    },
+    {
+      "page": 13,
+      "characters": 1678,
+      "links": 3,
+      "bad_glyphs": 0,
+      "outside_safe_page": []
+    },
+    {
+      "page": 14,
       "characters": 2308,
       "links": 3,
       "bad_glyphs": 0,
       "outside_safe_page": []
     },
     {
-      "page": 10,
-      "characters": 2324,
-      "links": 1,
+      "page": 15,
+      "characters": 2165,
+      "links": 4,
       "bad_glyphs": 0,
       "outside_safe_page": []
     },
     {
-      "page": 11,
-      "characters": 2423,
-      "links": 2,
+      "page": 16,
+      "characters": 2608,
+      "links": 3,
       "bad_glyphs": 0,
       "outside_safe_page": []
     },
     {
-      "page": 12,
-      "characters": 2193,
-      "links": 2,
+      "page": 17,
+      "characters": 2620,
+      "links": 3,
       "bad_glyphs": 0,
       "outside_safe_page": []
     },
     {
-      "page": 13,
-      "characters": 2173,
-      "links": 14,
+      "page": 18,
+      "characters": 2169,
+      "links": 4,
+      "bad_glyphs": 0,
+      "outside_safe_page": []
+    },
+    {
+      "page": 19,
+      "characters": 2387,
+      "links": 22,
       "bad_glyphs": 0,
       "outside_safe_page": []
     }
   ],
   "secret_pattern_detected": false,
-  "outline_entries": 13,
-  "frozen_evidence_links_checked": 34,
+  "outline_entries": 19,
+  "frozen_evidence_links_checked": 67,
   "missing_frozen_evidence_links": [],
-  "current_guide_links_checked": 7,
-  "internal_navigation_links_checked": 8,
   "text_layout_links": "passed",
   "visual_review": "See visual-review.md; generated pages inspected separately.",
   "scope": "PDF artefact checks; not a fresh application test, awarded score or verified individual contribution."

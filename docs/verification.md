@@ -1,5 +1,27 @@
 # INHERIA verification
 
+## 16 November 2026 — final Round 3 release verification
+
+- Full backend suite against disposable PostgreSQL 17: **239 passed, 0 failed,
+  0 skipped**, **90% line coverage**; 19 real PostgreSQL transaction/transfer
+  cases passed.
+- Full local Chrome/Playwright suite against the PostgreSQL-backed API:
+  **49/49 passed** in 10.6 minutes. The complete fresh-to-validated handover took
+  3.5 minutes.
+- An intermittent uploaded-source discovery failure was reproduced. The frontend
+  now inserts the authoritative upload response into the source query cache before
+  closing the dialog; the final upload → investigation → evidence → review path
+  passed.
+- The authoritative Round 3 report is a single **19-page** PDF. Verification
+  passed for 78 links and 67 frozen evidence references.
+- The final submission roster is exactly Gaurav Wakle, Pranad Bhale and Savinay
+  Pathak; certificate-ready role/build lines are in `certificate-lines.md`.
+- The accidentally published provider credential was removed from the working
+  tree and is being purged from repository history. Provider-side revocation was
+  intentionally not performed at the user's request.
+
+Machine-readable evidence: [round3-final-verification.json](round3-final-verification.json).
+
 Historical and current verification results are separated below. Results apply to the implemented MVP in this workspace; they do not certify an enterprise deployment.
 
 ## Judge-input, GitHub and duplicate-sync checks — 14 November 2026

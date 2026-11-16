@@ -1,16 +1,18 @@
 # INHERIA product documentation
 
-The [13-page PDF](../INHERIA_Round3_Final_Product_Report.pdf) is a concise product
-reference: workflow and users, architecture, data/API contracts, security,
-evidence lifecycle, installation, operations, recorded quality and limitations.
+The locally generated 19-page PDF is the authoritative Round 3 final product
+report: judge quick start, problem/users, exact-three delivery, architecture,
+testing, usability/responsible design, complete feature status, roadmap,
+operations and certificate-ready contribution lines.
 The roadmap specifies milestone order, user benefit, effort, dependencies and
 measurable release gates. Future scope covers staging-CI evidence, controlled
 evidence exports, multi-successor coordination and versioned templates.
 
 Original vector diagrams explain the workflow, architecture and evidence
 lifecycle. Clickable contents, bookmarks and source references support navigation.
-No ShopEase case study, scenario screenshots or work-dates narrative is included.
-Application evidence is pinned to `55b11e1`; documentation evidence to `9ed1d05`.
+The report includes the clearly labelled ShopEase judge case study and dated
+screenshots without representing them as real-company operations. Application
+evidence is pinned to `55b11e1`; documentation evidence to `9ed1d05`.
 Roadmap and operating-guide links use their current repository versions.
 
 ## Rebuild separately from application dependencies
@@ -41,10 +43,11 @@ and therefore its hash. These are document checks, not new application tests.
 
 ## Publication and scope
 
-The PDF is public through this repository. If the submission requires Drive,
-upload the final file and select “Anyone with the link” as Viewer. Verify the
-submitted links in a private window. Form submission, participant contributions
-and personal confirmations remain with the team leader.
+The generated PDF is committed at `docs/INHERIA_Round3_Final_Product_Report.pdf`.
+If the submission requires Drive, replace the existing Drive file with this exact
+artifact and select “Anyone with the link” as Viewer. Verify all submitted links
+in a private window. Form submission and personal confirmations remain with the
+team leader.
 
 Recorded tests retain their original limitations. No unfamiliar-user study or
 independent enterprise accuracy is invented. Future targets remain planned.

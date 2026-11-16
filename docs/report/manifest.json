@@ -1,10 +1,10 @@
 {
-  "pages": 13,
+  "pages": 19,
   "filename": "INHERIA_Round3_Final_Product_Report.pdf",
-  "sha256": "2283de02c384762acadca4103c1e42984a7b4bfe63b05381d250e12c30a04a58",
+  "sha256": "b49dccd68c32b249d6c532adab01b42baa1b4159003d03d10a0c63ff1c7a403a",
   "application_commit": "55b11e1a8fc2486b738b920cd4c639481890c5be",
   "evidence_commit": "9ed1d05dae8cd1d67b108fb24311246714f8b4f3",
-  "sources": "Public repository documentation and recorded evaluation; original vector diagrams.",
-  "scope": "Concise product documentation, development roadmap and future scope; no scenario narrative.",
+  "sources": "Public repository documentation/evaluation and existing authorised screenshot records.",
+  "participant_status": "Authoritative three-person submission roster and certificate-ready role/build lines recorded; ShopEase personas excluded.",
   "unfamiliar_user_study": "Not claimed; observations not supplied."
 }

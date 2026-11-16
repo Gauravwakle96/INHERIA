@@ -1,0 +1,51 @@
+{
+  "recorded_at": "2026-11-16",
+  "environment": {
+    "database": "PostgreSQL 17 Alpine in a disposable local Docker container",
+    "browser": "Google Chrome via Playwright",
+    "frontend": "Vite local development server",
+    "api": "FastAPI/Uvicorn local development server"
+  },
+  "backend": {
+    "passed": 239,
+    "failed": 0,
+    "skipped": 0,
+    "line_coverage_percent": 90,
+    "real_postgres_cases": 19,
+    "warning": "One existing Starlette TestClient/httpx deprecation warning."
+  },
+  "browser": {
+    "passed": 49,
+    "failed": 0,
+    "duration_minutes": 10.6,
+    "full_handover_journey_minutes": 3.5,
+    "scope": [
+      "completed and fresh judge workspace entry",
+      "isolated visitor access and repeated attempts",
+      "source upload, evidence inspection, investigation and human review",
+      "source replacement, impact and re-investigation",
+      "handover generation, approval, acceptance and supervisor validation",
+      "empty, loading, network-error, cooldown and retry states",
+      "source permissions, membership revocation and invitation flow",
+      "390, 768 and 1440 pixel day/night layouts",
+      "keyboard navigation, reduced motion and bounded axe checks"
+    ]
+  },
+  "defect_fixed": {
+    "area": "uploaded source discovery",
+    "observed": "A successful upload could close the dialog before the newly returned source was present in the cached source inventory.",
+    "fix": "Insert the authoritative upload response into the project source cache before closing the dialog; background invalidation still refreshes remaining project data.",
+    "verification": "The repaired upload/investigation/evidence/review journey passed in the final 49-test run."
+  },
+  "pdf": {
+    "pages": 19,
+    "links_checked": 78,
+    "frozen_evidence_links_checked": 67,
+    "status": "passed"
+  },
+  "limits": [
+    "Automated judge-task execution is not an independent human usability study.",
+    "The provider credential itself was not revoked at the user's explicit request; its public repository exposure is removed.",
+    "Local checks do not establish the deployed commit until public deployment verification is repeated after push."
+  ]
+}

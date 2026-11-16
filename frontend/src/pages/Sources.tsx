@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { FileText, FolderGit2, GitBranch, LockKeyhole, Plus, RefreshCw, Search, Shield, Trash2, Upload } from 'lucide-react';
 import { api, post, projectPath } from '../api';
 import { Badge, Button, Dialog, Empty, ErrorState, Loading, Notice, PageHeader, Panel, ReportView } from '../ui';
@@ -9,6 +9,7 @@ import type { Connection, Job, Source, User } from '../types';
 
 export function SourcesPage() {
   const { project, user, openEvidence } = useWorkspace();
+  const client = useQueryClient();
   const sources = useProjectQuery<Source[]>('/sources');
   const connections = useProjectQuery<Connection[]>('/connections');
   const jobs = useProjectQuery<Job[]>('/jobs');
@@ -34,7 +35,7 @@ export function SourcesPage() {
   const revokeConnection = useAction<string>(id => post(projectPath(project.id, `/connections/${id}/revoke`)), 'Connection revoked. Its evidence is no longer available for retrieval.');
   const revokeSource = useAction<string>(id => post(projectPath(project.id, `/sources/${id}/revoke`)), 'Source revoked. Derived claims require new evidence.');
   const deleteSource = useAction<string>(id => api(projectPath(project.id, `/sources/${id}`), { method: 'DELETE' }), 'Source content deleted. The deletion remains in the audit trail.');
-  function submitUpload(event: FormEvent<HTMLFormElement>) { event.preventDefault(); const body = new FormData(event.currentTarget); if (restricted) body.set('allowed_user_ids', JSON.stringify(allowed)); upload.mutate(body, { onSuccess: () => setModal(null) }); }
+  function submitUpload(event: FormEvent<HTMLFormElement>) { event.preventDefault(); const body = new FormData(event.currentTarget); if (restricted) body.set('allowed_user_ids', JSON.stringify(allowed)); upload.mutate(body, { onSuccess: result => { const created = (result as { source: Source }).source; client.setQueryData<Source[]>(['project', project.id, '/sources'], current => [created, ...(current || []).filter(source => source.id !== created.id)]); setModal(null); } }); }
   function submitGithub(event: FormEvent<HTMLFormElement>) { event.preventDefault(); const values = new FormData(event.currentTarget); connect.mutate({ repository: String(values.get('repository') || '').trim(), token: String(values.get('token') || '') || undefined }, { onSuccess: () => setModal(null) }); }
   const filtered = (sources.data || []).filter(source => (kind === 'all' || source.kind === kind) && `${source.name} ${source.kind}`.toLowerCase().includes(search.toLowerCase()));
   const recentJobs = jobs.data?.slice(0, 5) || [];

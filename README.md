@@ -4,7 +4,7 @@
 
 INHERIA helps a technical team transfer project knowledge and responsibilities when someone leaves or changes roles. It brings authorised documents and repository activity into one workspace, reconstructs source-linked knowledge, highlights uncertainty, supports human review and gives the incoming person a practical continuation plan.
 
-**[Open the live product](https://inheria.onrender.com)** · **[Judge scenario guide](https://inheria.onrender.com/demo)** · **[Product documentation (PDF)](docs/INHERIA_Round3_Final_Product_Report.pdf)** · **[API documentation](API_CONTRACT.md)** · **[Verification evidence](docs/verification.md)**
+**[Open the live product](https://inheria.onrender.com)** · **[Judge scenario guide](https://inheria.onrender.com/demo)** · **[Final product PDF](docs/INHERIA_Round3_Final_Product_Report.pdf)** · **[API documentation](API_CONTRACT.md)** · **[Verification evidence](docs/verification.md)**
 
 The working journey is **Connect → Reconstruct → Verify → Review → Handover → Accept & Validate → Continue**. The implementation is a deployed web product with persisted accounts, project data, permissions, review history and responsibility transfer. The completed scope and remaining limits are described below.
 
@@ -202,6 +202,10 @@ The implemented Agnes provider is **Bynara Router**:
 4. Enter your Bynara API key in **Provider API key**.
 5. Enable **external AI processing for authorised users**, then **Save settings**.
 6. Select **Test saved connection**. After a successful response, ask a question and choose **Low effort** or **High effort**.
+
+Use only an API key issued to your own authorised provider account. Never paste a
+credential into source control, screenshots, issue comments or shared documents.
+If a key is exposed, revoke it at the provider before creating a replacement.
 
 ![Bynara provider setup with an empty key field](docs/screenshots/11-ai-settings.png)
 

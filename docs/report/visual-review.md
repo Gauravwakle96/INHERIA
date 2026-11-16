@@ -1,6 +1,6 @@
 # Product documentation visual and artefact review
 
-The final 13-page product document was rendered at 1.6× A4 resolution and
+The final 19-page product report was rendered at 1.6× A4 resolution and
 inspected as a complete contact sheet. Full-size inspection covered architecture,
 installation/configuration, roadmap and future scope. Navy/teal styling, readable
 tables, consistent headings, footer and original vector diagrams were retained.

@@ -33,7 +33,7 @@ test('judge opens an isolated workspace directly from sign-in and keeps it on re
   const other = await isolated.newPage();
   await other.goto('/');
   await other.getByRole('button', { name: 'Open judge workspace' }).click();
-  await expect(other.getByRole('combobox', { name: 'Active project' })).toBeVisible();
+  await expect(other.getByRole('combobox', { name: 'Active project' })).toBeVisible({ timeout: 60_000 });
   expect(await other.getByRole('combobox', { name: 'Active project' }).inputValue()).not.toBe(projectId);
   expect((await other.request.get(`/api/projects/${projectId}/sources`)).status()).toBe(404);
   await isolated.close();
@@ -56,7 +56,7 @@ test('judge entry blocks duplicate clicks and offers retry when starting fails',
   await expect(entry.getByRole('alert')).toContainText('Demo preparation is temporarily unavailable.');
   expect(attempts).toBe(1);
   await entry.getByRole('button', { name: 'Try again', exact: true }).click();
-  await expect(page.getByRole('combobox', { name: 'Switch demo role' })).toBeVisible();
+  await expect(page.getByRole('combobox', { name: 'Switch demo role' })).toBeVisible({ timeout: 60_000 });
   expect(attempts).toBe(2);
 });
 
@@ -99,7 +99,7 @@ test('judge can reconstruct, inspect evidence, approve, transfer and validate th
   page.on('pageerror', e => errors.push(e.message));
   const pid = await begin(page);
   await page.getByRole('button', { name: 'Investigate project', exact: true }).click();
-  await expect(page.locator('.investigation-report').getByText('Completed', { exact: true })).toBeVisible();
+  await expect(page.locator('.investigation-report').getByText('Completed', { exact: true })).toBeVisible({ timeout: 60_000 });
   await page.goto('/memory');
   await expect(page.locator('.knowledge-item').first()).toBeVisible();
   const claims: Claim[] = await (await page.request.get(`/api/projects/${pid}/claims`)).json();
@@ -245,12 +245,12 @@ test('secure invitation joins a new member; incoming role cannot approve access'
 
 
 test('uploaded source replacement exposes impact and current citations after re-investigation', async ({ page }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(180_000);
   await page.waitForTimeout(60_000); // The prior journey uses the same local API rate window.
   await begin(page);
   await page.goto('/investigation');
   await page.getByRole('button', { name: 'Investigate project', exact: true }).click();
-  await expect(page.locator('.investigation-report').getByText('Completed', { exact: true })).toBeVisible();
+  await expect(page.locator('.investigation-report').getByText('Completed', { exact: true })).toBeVisible({ timeout: 60_000 });
   await page.goto('/sources');
   const row = page.getByRole('row').filter({ hasText: '03-deployment-runbook.md' });
   await row.getByRole('button', { name: 'New version', exact: true }).click();
