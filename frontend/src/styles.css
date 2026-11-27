@@ -1034,7 +1034,15 @@ input[type=checkbox] { accent-color: var(--cyan); width: 16px; height: 16px; fle
   .nav-link { min-height: 42px; }
   .toast { right: 15px; bottom: 15px; font-size: 11px; }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  :where(:not([data-public-motion="on"], [data-public-motion="on"] *)),
+  :where(:not([data-public-motion="on"], [data-public-motion="on"] *))::before,
+  :where(:not([data-public-motion="on"], [data-public-motion="on"] *))::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
 
 .theme-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; min-width: 72px; padding: 7px 10px; color: var(--text); background: var(--surface-raised); border: 1px solid var(--line); border-radius: 5px; font-size: 11px; font-weight: 500; }
 .theme-toggle:hover { background: var(--surface-hover); border-color: var(--subtle); }

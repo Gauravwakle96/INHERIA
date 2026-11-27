@@ -49,24 +49,28 @@
   animation-direction: alternate-reverse;
 }
 
-.entry-aurora.is-paused::before, .entry-aurora.is-paused::after { animation-play-state: paused; }
 .aurora-control {
   position: absolute;
   z-index: 1;
   right: max(16px, calc((100% - 1300px) / 2));
   bottom: 15px;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  min-height: 34px;
+  font-size: 12px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface);
   color: var(--muted);
 }
 .aurora-control:hover { border-color: var(--cyan); color: var(--cyan); }
-@media (prefers-reduced-motion: reduce) {
-  .aurora-control { display: none; }
+[data-public-motion="off"] *,
+[data-public-motion="off"] *::before, [data-public-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
 }
 
 .entry-hero-grid, .demo-hero-grid {
@@ -144,8 +148,8 @@
   transition: transform 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out;
 }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .case-preview:hover {
+@media (hover: hover) and (pointer: fine) {
+  [data-public-motion="on"] .case-preview:hover {
     transform: perspective(1100px) rotateX(var(--preview-rx, 0deg)) rotateY(var(--preview-ry, 0deg));
     border-color: light-dark(#769d9e, #497679);
     box-shadow: 0 30px 64px -27px light-dark(#28576175, #000e);
@@ -194,8 +198,8 @@
 .entry-workflow-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 3vw, 40px); margin-top: 28px; }
 .entry-workflow-grid article { border-top: 1px solid var(--line); padding: 18px 12px 10px 0; transition: border-color .18s ease; }
 .entry-workflow-grid article:hover { border-color: var(--cyan); }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .entry-workflow-grid article:hover { background: radial-gradient(ellipse at var(--glow-x, 50%) var(--glow-y, 0%), light-dark(#cfeae57d, #29495072), transparent 72%); }
+@media (hover: hover) and (pointer: fine) {
+  [data-public-motion="on"] .entry-workflow-grid article:hover { background: radial-gradient(ellipse at var(--glow-x, 50%) var(--glow-y, 0%), light-dark(#cfeae57d, #29495072), transparent 72%); }
 }
 .entry-workflow-grid svg, .entry-workflow-grid h3 { color: var(--cyan); }
 .entry-workflow-grid h3 { font-size: 19px; margin-top: 8px; }
@@ -264,9 +268,7 @@
 .walkthrough-progress::-webkit-progress-bar { background: var(--line); border-radius: 2px; }
 .walkthrough-progress::-webkit-progress-value { background: var(--cyan); border-radius: 2px; transition: width 220ms ease-out; }
 .walkthrough-progress::-moz-progress-bar { background: var(--cyan); border-radius: 2px; }
-@media (prefers-reduced-motion: reduce) {
-  .walkthrough-progress::-webkit-progress-value { transition: none; }
-}
+[data-public-motion="off"] .walkthrough-progress::-webkit-progress-value { transition: none; }
 .walkthrough-actions { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
 .workspace-content > .page-heading, .demo-guide, .toast { animation: detail-enter 240ms ease-out both; }

@@ -60,6 +60,22 @@ test('judge entry blocks duplicate clicks and offers retry when starting fails',
   expect(attempts).toBe(2);
 });
 
+test('public motion follows the device until the visitor chooses playback', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const auroraAnimation = () => page.locator('.entry-aurora').evaluate(el => getComputedStyle(el, '::before').animationName);
+  await expect.poll(auroraAnimation).toBe('none');
+  await page.getByRole('button', { name: 'Play animations' }).click();
+  await expect.poll(auroraAnimation).toBe('aurora-drift');
+  await page.getByRole('link', { name: 'Explore demo' }).click();
+  await expect.poll(auroraAnimation).toBe('aurora-drift');
+  await page.getByRole('button', { name: 'Pause animations' }).click();
+  await expect.poll(auroraAnimation).toBe('none');
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Play animations' })).toBeVisible();
+  await expect.poll(auroraAnimation).toBe('none');
+});
+
 test('judge entry explains when the interactive workspace is unavailable', async ({ page }) => {
   await page.route('**/api/auth/judge-demo', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ enabled: false, expires_hours: 4 }) }));
   await page.goto('/');

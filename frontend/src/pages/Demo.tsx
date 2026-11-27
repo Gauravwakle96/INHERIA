@@ -9,6 +9,7 @@ import { Button, ErrorState, Notice, Panel } from '../ui';
 import { ThemeToggle } from '../ThemeToggle';
 import { useJourneySummary, useProjectQuery, useWorkspace } from '../workspace';
 import { Aurora, CaseStudyPreview } from './CaseStudyPreview';
+import { usePublicMotion } from './public-motion';
 
 const steps = [
   ['Connect', 'Rudransh', '/sources', 'Inspect authorised runbooks, decisions and issue notes. Upload a document of your own to test a fresh input.'],
@@ -66,13 +67,14 @@ function DemoStartFeedback({ demo }: { demo: ReturnType<typeof useDemoStart> }) 
 }
 
 export function DemoPage({ onLogin, signedIn }: { onLogin: (session: Session, mode: DemoMode) => void; signedIn: boolean }) {
+  const motion = usePublicMotion();
   const demo = useDemoStart(onLogin);
   const disabled = demo.busy || !demo.config.data?.enabled;
   useEffect(() => { document.title = 'ShopEase case study · INHERIA'; }, []);
-  return <div className="demo-page public-demo"><a className="skip-link" href="#main-content">Skip to main content</a>
+  return <div className="demo-page public-demo" data-public-motion={motion.enabled ? 'on' : 'off'}><a className="skip-link" href="#main-content">Skip to main content</a>
     <header className="demo-top"><Link to="/" aria-label="INHERIA home"><Logo /></Link><div><ThemeToggle /><Link to={signedIn ? '/' : '/#account'}>{signedIn ? 'Workspace' : 'Sign in'}</Link></div></header><main id="main-content">
     <div className="demo-hero-grid">
-      <Aurora />
+      <Aurora {...motion} />
       <section className="demo-hero"><h1>Gaurav leaves. <span>Savinay can continue.</span></h1><p>Follow a ShopEase DevOps handover from release and recovery evidence to a reviewed continuation plan.</p>
         <div className="demo-cta">
           <Button busy={demo.workingMode === 'fresh'} disabled={disabled} onClick={() => void demo.start('fresh')}>Start interactive demo <ArrowRight size={18} aria-hidden="true" /></Button>

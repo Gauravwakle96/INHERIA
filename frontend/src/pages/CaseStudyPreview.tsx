@@ -15,13 +15,12 @@ interface Preview {
 
 const views = ['Evidence', 'Ownership', 'Validation'] as const;
 
-export function Aurora() {
-  const [paused, setPaused] = useState(false);
-  const label = paused ? 'Resume background motion' : 'Pause background motion';
+export function Aurora({ enabled, toggle }: { enabled: boolean; toggle: () => void }) {
   return <>
-    <div className={`entry-aurora${paused ? ' is-paused' : ''}`} aria-hidden="true" />
-    <button type="button" className="aurora-control" title={label} aria-label={label} onClick={() => setPaused(!paused)}>
-      {paused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
+    <div className="entry-aurora" aria-hidden="true" />
+    <button type="button" className="aurora-control" onClick={toggle}>
+      {enabled ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}
+      {enabled ? 'Pause animations' : 'Play animations'}
     </button>
   </>;
 }

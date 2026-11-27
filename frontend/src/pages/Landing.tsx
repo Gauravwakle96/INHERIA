@@ -9,7 +9,7 @@ import { ThemeToggle } from '../ThemeToggle';
 import type { Session, User } from '../types';
 import { Button, ErrorState } from '../ui';
 import { Aurora, CaseStudyPreview } from './CaseStudyPreview';
-import { trackPointerGlow } from './public-motion';
+import { trackPointerGlow, usePublicMotion } from './public-motion';
 import { JudgeDemoEntry, type DemoMode } from './Demo';
 import './public-entry.css';
 
@@ -24,6 +24,7 @@ export function LandingPage({ onLogin, onDemoLogin }: {
   onDemoLogin: (session: Session, mode: DemoMode) => void;
 }) {
   const { hash } = useLocation();
+  const motion = usePublicMotion();
   const demo = useQuery({ queryKey: ['demo-users'], queryFn: () => api<User[]>('/auth/demo-users'), retry: false });
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [busy, setBusy] = useState(false);
@@ -49,7 +50,7 @@ export function LandingPage({ onLogin, onDemoLogin }: {
     void authenticate(`/auth/${mode}`, Object.fromEntries(new FormData(event.currentTarget)));
   }
 
-  return <div className="public-entry">
+  return <div className="public-entry" data-public-motion={motion.enabled ? 'on' : 'off'}>
     <a className="skip-link" href="#main-content">Skip to main content</a>
     <header className="public-header">
       <div className="public-shell public-header-inner">
@@ -64,7 +65,7 @@ export function LandingPage({ onLogin, onDemoLogin }: {
     </header>
     <main id="main-content">
       <div className="entry-hero">
-        <Aurora />
+        <Aurora {...motion} />
         <div className="public-shell entry-hero-grid">
           <div className="entry-intro">
             <h1>People leave.<span>Knowledge lives on.</span></h1>
