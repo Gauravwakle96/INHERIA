@@ -1,5 +1,21 @@
 export interface User { id: string; org_id: string; name: string; email: string; title: string; role: string }
 export interface Session { user: User; csrf_token: string }
+export interface ContinuationPlan {
+  stage: string;
+  detail: string;
+  next_action: { label: string; path: string; actor: string };
+  transition_id: string | null;
+  ready: boolean;
+  blockers: string[];
+  source_count: number;
+  candidate_count: number;
+  critical_gaps: number;
+  responsibilities: Claim[];
+  procedures: Claim[];
+  open_work: Claim[];
+  unknowns: string[];
+  scope: string;
+}
 export interface Project { id: string; name: string; description: string; status: string; stack: string[]; is_demo: boolean }
 export interface Source { replaceable?: boolean; id: string; name: string; kind: string; status: string; url?: string | null; version: number; source_time?: string | null; updated_at: string; synthetic: boolean; restricted: boolean; metadata: Record<string, unknown>; chunk_count: number }
 export interface Citation { id: string; source_id: string; source_name: string; source_kind: string; source_url?: string | null; source_time?: string | null; source_version: number; chunk_id: string; locator: string; quote: string; synthetic: boolean }

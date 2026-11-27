@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { FileText, FolderGit2, GitBranch, LockKeyhole, Plus, RefreshCw, Search, Shield, Trash2, Upload } from 'lucide-react';
 import { api, post, projectPath } from '../api';
 import { Badge, Button, Dialog, Empty, ErrorState, Loading, Notice, PageHeader, Panel, ReportView } from '../ui';
@@ -8,7 +8,7 @@ import { canManageSources, useAction, useProjectQuery, useWorkspace } from '../w
 import type { Connection, Job, Source, User } from '../types';
 
 export function SourcesPage() {
-  const { project, user, openEvidence } = useWorkspace();
+  const { project, user, openEvidence, notify } = useWorkspace();
   const client = useQueryClient();
   const sources = useProjectQuery<Source[]>('/sources');
   const connections = useProjectQuery<Connection[]>('/connections');
@@ -29,13 +29,29 @@ export function SourcesPage() {
   const [restricted, setRestricted] = useState(false);
   const [allowed, setAllowed] = useState<string[]>([user.id]);
   const manageable = canManageSources(user.role);
-  const upload = useAction<FormData>(body => api(projectPath(project.id, '/sources/upload'), { method: 'POST', body }), 'Document processed. Check its privacy and extraction status.');
+  const upload = useMutation({
+    mutationFn: (body: FormData) => api<{ source: Source }>(projectPath(project.id, '/sources/upload'), { method: 'POST', body }),
+    onSuccess: async ({ source: created }) => {
+      const queryKey = ['project', project.id, '/sources'];
+      await client.cancelQueries({ queryKey, exact: true });
+      client.setQueryData<Source[]>(queryKey, current => [created, ...(current || []).filter(source => source.id !== created.id)]);
+      setModal(null);
+      notify('Document processed. Check its privacy and extraction status.');
+      void client.invalidateQueries({ queryKey: ['project', project.id] });
+    },
+    onError: error => notify(error.message, true),
+  });
   const connect = useAction<{ repository: string; token?: string }>(body => post(projectPath(project.id, '/connections/github'), body), 'GitHub connection saved. Start a sync to retrieve authorised repository evidence.');
   const sync = useAction<string>(id => post(projectPath(project.id, `/connections/${id}/sync`)), 'Repository sync queued. Progress appears in sync activity.');
   const revokeConnection = useAction<string>(id => post(projectPath(project.id, `/connections/${id}/revoke`)), 'Connection revoked. Its evidence is no longer available for retrieval.');
   const revokeSource = useAction<string>(id => post(projectPath(project.id, `/sources/${id}/revoke`)), 'Source revoked. Derived claims require new evidence.');
   const deleteSource = useAction<string>(id => api(projectPath(project.id, `/sources/${id}`), { method: 'DELETE' }), 'Source content deleted. The deletion remains in the audit trail.');
-  function submitUpload(event: FormEvent<HTMLFormElement>) { event.preventDefault(); const body = new FormData(event.currentTarget); if (restricted) body.set('allowed_user_ids', JSON.stringify(allowed)); upload.mutate(body, { onSuccess: result => { const created = (result as { source: Source }).source; client.setQueryData<Source[]>(['project', project.id, '/sources'], current => [created, ...(current || []).filter(source => source.id !== created.id)]); setModal(null); } }); }
+  function submitUpload(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const body = new FormData(event.currentTarget);
+    if (restricted) body.set('allowed_user_ids', JSON.stringify(allowed));
+    upload.mutate(body);
+  }
   function submitGithub(event: FormEvent<HTMLFormElement>) { event.preventDefault(); const values = new FormData(event.currentTarget); connect.mutate({ repository: String(values.get('repository') || '').trim(), token: String(values.get('token') || '') || undefined }, { onSuccess: () => setModal(null) }); }
   const filtered = (sources.data || []).filter(source => (kind === 'all' || source.kind === kind) && `${source.name} ${source.kind}`.toLowerCase().includes(search.toLowerCase()));
   const recentJobs = jobs.data?.slice(0, 5) || [];

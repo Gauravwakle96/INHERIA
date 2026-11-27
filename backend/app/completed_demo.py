@@ -3,6 +3,7 @@
 import hashlib
 import json
 from datetime import datetime
+from functools import lru_cache
 from pathlib import Path
 
 from sqlalchemy import DateTime, inspect, select
@@ -23,8 +24,58 @@ TABLES = [
 ]
 
 
+@lru_cache(maxsize=1)
+def completed_snapshot():
+    return json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=1)
+def public_case_study_preview():
+    """Select one explicitly public example from the bundled, authored demo."""
+    snapshot = completed_snapshot()
+    title = "R01 - Release deployment coordination"
+    claim = next(row for row in snapshot["claims"] if row["title"] == title and row["status"] == "verified")
+    source = next(
+        row
+        for row in snapshot["sources"]
+        if row["name"] == "05-responsibilities.md" and row["synthetic"] is True and row["acl"] == []
+    )
+    excerpt = "Check approved change, immutable artifact, staging result and release owner before the release window."
+    citation = next(
+        row
+        for row in snapshot["evidence"]
+        if row["claim_id"] == claim["id"]
+        and row["source_id"] == source["id"]
+        and row["source_version"] == source["version"]
+        and excerpt in row["quote"]
+    )
+    transfer = next(
+        row for row in snapshot["transfers"] if row["claim_id"] == claim["id"] and row["status"] == "accepted"
+    )
+    successor = next(row["name"] for row in snapshot["people"] if row["id"] == transfer["successor_id"])
+    exercise = next(
+        row
+        for row in snapshot["exercises"]
+        if row["transfer_id"] == transfer["id"] and row["status"] == "passed"
+    )
+    return {
+        "responsibility": title.removeprefix("R01 - "),
+        "evidence": {"source": source["name"], "version": citation["source_version"], "excerpt": excerpt},
+        "ownership": {"successor": successor, "status": transfer["status"]},
+        "validation": {
+            "title": exercise["title"].removeprefix("Validate responsibility: R01 - "),
+            "status": "reviewed",
+        },
+        "counts": {
+            "sources": len(snapshot["sources"]),
+            "accepted": sum(row["status"] == "accepted" for row in snapshot["transfers"]),
+            "reviewed": sum(row["status"] == "passed" for row in snapshot["exercises"]),
+        },
+    }
+
+
 def load_completed_demo(db, org, people, project):
-    snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+    snapshot = completed_snapshot()
     ids = {snapshot["projects"][0]["id"]: project.id}
     ids.update({p["id"]: people[p["name"]].id for p in snapshot["people"]})
     for key, _ in TABLES:

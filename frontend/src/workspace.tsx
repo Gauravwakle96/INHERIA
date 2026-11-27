@@ -1,12 +1,16 @@
 import { createContext, useContext, useEffect, useRef } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, projectPath } from './api';
-import type { Project, User } from './types';
+import type { ContinuationPlan, Project, User } from './types';
 
 export interface WorkspaceContext { user: User; project: Project; notify: (message: string, error?: boolean) => void; openEvidence: (sourceId: string) => void }
 export const Workspace = createContext<WorkspaceContext | null>(null);
 export function useWorkspace() { const context = useContext(Workspace); if (!context) throw new Error('Workspace context missing.'); return context; }
 export function useProjectQuery<T>(path: string) { const { project } = useWorkspace(); return useQuery({ queryKey: ['project', project.id, path], queryFn: () => api<T>(projectPath(project.id, path)), refetchInterval: false }); }
+
+export function useJourneySummary() {
+  return useProjectQuery<ContinuationPlan>('/continuation-plan?summary=true');
+}
 
 interface ActiveJob { id: string; kind: string; status: string }
 export function useProjectActivityRefresh() {

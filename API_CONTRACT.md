@@ -76,6 +76,10 @@ Source, verification and role changes withhold dependent history; source deletio
 ## Round 3 API additions
 
 `GET /api/auth/judge-demo` returns enabled/expiry configuration.
+`GET /api/auth/judge-demo/preview` exposes a fixed public ShopEase example from
+the bundled authored case study. It returns a source name, version and excerpt,
+recorded ownership and validation, and case-study totals. It reads no tenant
+data and creates no session.
 `POST /api/auth/judge-demo/start` (201) creates an isolated visitor tenant and
 session, setting a separate HttpOnly visitor capability cookie. `GET /people`
 and `POST /switch {user_id}` under `/api/auth/judge-demo` require the session and

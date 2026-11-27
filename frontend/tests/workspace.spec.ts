@@ -155,6 +155,47 @@ test('document upload, investigation, evidence and human review work in the UI',
   await page.screenshot({ path: 'docs/ui-artifacts/state-success.png', fullPage: true });
 });
 
+test('an older source inventory cannot replace a completed upload', async ({ page }) => {
+  await signInDemo(page);
+  let releaseInventory!: () => void;
+  const holdInventory = new Promise<void>(resolve => { releaseInventory = resolve; });
+  let inventoryCaptured!: () => void;
+  const capturedInventory = new Promise<void>(resolve => { inventoryCaptured = resolve; });
+  await page.route('**/api/projects/*/sources', async route => {
+    const beforeUpload = await route.fetch();
+    inventoryCaptured();
+    await holdInventory;
+    await route.fulfill({ response: beforeUpload });
+  }, { times: 1 });
+  const id = String(Date.now()).replace(/\d/g, digit => 'abcdefghij'[Number(digit)]);
+  const name = `inventory-race-${id}.md`;
+  try {
+    await page.goto('/sources');
+    await capturedInventory;
+    await page.getByRole('button', { name: 'Upload document' }).click();
+    await page.getByLabel('Select a technical document').setInputFiles({
+      name,
+      mimeType: 'text/markdown',
+      buffer: Buffer.from(`# Inventory refresh ${id}\nCheck that the approved staging release is ready for review.`),
+    });
+    const refreshed = page.waitForResponse(response => (
+      response.request().method() === 'GET'
+      && response.url().endsWith('/sources')
+      && response.status() === 200
+    ));
+    await page.getByRole('button', { name: 'Process document' }).click();
+    await expect(page.getByRole('dialog')).not.toBeVisible();
+    const currentInventory = await refreshed;
+    expect((await currentInventory.json()).some((source: { name: string }) => source.name === name)).toBe(true);
+    releaseInventory();
+    await page.getByRole('searchbox', { name: 'Search sources' }).fill(name);
+    await page.locator('.source-name').filter({ hasText: name }).click();
+    await expect(page.getByRole('dialog', { name: 'Source evidence' })).toContainText('approved staging release');
+  } finally {
+    releaseInventory();
+  }
+});
+
 test('unknown successor answers and incoming role controls remain explicit', async ({ page }) => {
   const users = await signInDemo(page);
   await page.goto('/successor');

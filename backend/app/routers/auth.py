@@ -74,6 +74,13 @@ def judge_demo_info():
     }
 
 
+@router.get("/judge-demo/preview")
+def judge_demo_preview():
+    from app.completed_demo import public_case_study_preview
+
+    return public_case_study_preview()
+
+
 @router.get("/judge-demo/local-exercise")
 def local_exercise_record():
     from pathlib import Path
