@@ -8,6 +8,12 @@ INHERIA helps a technical team transfer project knowledge and responsibilities w
 
 The working journey is **Connect → Reconstruct → Verify → Review → Handover → Accept & Validate → Continue**. The implementation is a deployed web product with persisted accounts, project data, permissions, review history and responsibility transfer. The completed scope and remaining limits are described below.
 
+## CodeFrontier Hackathon
+
+**Team JAEGERS placed 5th out of 50 finalist teams** and earned National Finalist recognition at the CodeFrontier Hackathon by We Code Coders. The organizer reports that more than 1,000 teams started Round 1. [Verify the result](https://wecodecoders.in/verify/CFR-6C4UAN) · [Event details](https://wecodecoders.in/events/codefrontier)
+
+The four-person team was **Gaurav Fakirrao Wakle** (team leader), **Pranad Bhale**, **Rudransh Jaiswal** and **Savinay Pathak**.
+
 ![INHERIA live project overview](docs/screenshots/03-overview.png)
 
 *Current live ShopEase judge workspace. Screenshots were captured on 14 November 2026 in an isolated public case-study workspace.*
